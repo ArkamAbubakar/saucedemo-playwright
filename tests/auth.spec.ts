@@ -18,25 +18,7 @@ test.describe('Authentication', () => {
     await expect(inventoryPage.items).toHaveCount(6);
   });
 
-  // TC-AUTH-02 — data-driven: one test body, one row per invalid credential class.
-  const invalidLogins = [
-    { scenario: 'empty username', username: '', password: PASSWORD, error: LOGIN_ERRORS.usernameRequired },
-    { scenario: 'empty password', username: USERS.standard, password: '', error: LOGIN_ERRORS.passwordRequired },
-    { scenario: 'wrong password', username: USERS.standard, password: 'wrong_pass', error: LOGIN_ERRORS.invalidCredentials },
-    { scenario: 'unknown user', username: 'no_such_user', password: PASSWORD, error: LOGIN_ERRORS.invalidCredentials },
-    { scenario: 'locked-out user', username: USERS.lockedOut, password: PASSWORD, error: LOGIN_ERRORS.lockedOut },
-  ];
-
-  for (const { scenario, username, password, error } of invalidLogins) {
-    test(`TC-AUTH-02 login is rejected for ${scenario}`, async ({ page, loginPage }) => {
-      await loginPage.login(username, password);
-
-      await expect(loginPage.errorMessage).toHaveText(error);
-      // Must not have navigated away from the login page.
-      await expect(page).not.toHaveURL(/inventory/);
-      await expect(loginPage.loginButton).toBeVisible();
-    });
-  }
+  // TC-AUTH-02 — implemented live in the video
 
   test('TC-AUTH-03 username is case-sensitive', async ({ loginPage }) => {
     await loginPage.login(USERS.standard.toUpperCase(), PASSWORD);

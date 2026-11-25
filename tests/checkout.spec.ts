@@ -1,48 +1,11 @@
 import { test, expect } from '../src/fixtures/test';
 import { CHECKOUT_ERRORS, CustomerInfo, DEFAULT_CUSTOMER } from '../src/data/users';
 import { PRODUCTS, ALL_PRODUCTS, Product } from '../src/data/products';
-import { expectedTotals, formatCents } from '../src/utils/price';
+import { expectedTotals } from '../src/utils/price';
 
 /** F4 — Checkout (revenue path) */
 test.describe('Checkout', () => {
-  test('TC-CHK-01 end-to-end purchase with correct totals @smoke', async ({
-    page,
-    loggedIn,
-    cartPage,
-    checkoutInfoPage,
-    checkoutOverviewPage,
-    checkoutCompletePage,
-  }) => {
-    const selection = [PRODUCTS.backpack, PRODUCTS.bikeLight];
-    // Oracle: computed from the reference catalog, NOT read from the UI.
-    const expected = expectedTotals(selection);
-
-    await test.step('Add products to the cart', async () => {
-      await loggedIn.addToCart(...selection);
-      await expect(loggedIn.header.cartBadge).toHaveText('2');
-    });
-
-    await test.step('Go to checkout and enter customer info', async () => {
-      await loggedIn.header.openCart();
-      await cartPage.checkout();
-      await checkoutInfoPage.submit(DEFAULT_CUSTOMER);
-    });
-
-    await test.step('Verify the order overview: items, item total, 8% tax, total', async () => {
-      await expect(page).toHaveURL(/checkout-step-two\.html$/);
-      await expect(checkoutOverviewPage.itemNames).toHaveText(selection.map((p) => p.name));
-      await expect(checkoutOverviewPage.subtotalLabel).toHaveText(`Item total: ${formatCents(expected.itemTotalCents)}`);
-      await expect(checkoutOverviewPage.taxLabel).toHaveText(`Tax: ${formatCents(expected.taxCents)}`);
-      await expect(checkoutOverviewPage.totalLabel).toHaveText(`Total: ${formatCents(expected.totalCents)}`);
-    });
-
-    await test.step('Place the order and verify confirmation', async () => {
-      await checkoutOverviewPage.finish();
-      await expect(page).toHaveURL(/checkout-complete\.html$/);
-      await expect(checkoutCompletePage.completeHeader).toHaveText('Thank you for your order!');
-      await expect(checkoutCompletePage.header.cartBadge).toBeHidden(); // cart emptied
-    });
-  });
+  // TC-CHK-01 — implemented live in the video
 
   // TC-CHK-02 — data-driven form validation: each row leaves exactly one required field blank.
   const missingFieldCases: { field: string; info: Partial<CustomerInfo>; error: string }[] = [
