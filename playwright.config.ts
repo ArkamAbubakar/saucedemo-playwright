@@ -46,8 +46,9 @@ export default defineConfig({
     },
     ...(runAllBrowsers
       ? [
-          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-          { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+          // Firefox and WebKit start slower, especially under parallel load, so they get a longer timeout.
+          { name: 'firefox', timeout: 60_000, use: { ...devices['Desktop Firefox'] } },
+          { name: 'webkit', timeout: 60_000, use: { ...devices['Desktop Safari'] } },
         ]
       : []),
   ],

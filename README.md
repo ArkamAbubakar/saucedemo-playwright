@@ -1,89 +1,78 @@
-# Sauce Demo — Playwright + TypeScript Test Automation
+# Sauce Demo: Playwright + TypeScript test automation
 
-End-to-end test automation for the [Sauce Demo / Swag Labs](https://www.saucedemo.com) e-commerce
-web app, built with **Playwright Test** and **TypeScript**.
+Automated tests for the [Sauce Demo (Swag Labs)](https://www.saucedemo.com) web store, written with
+Playwright Test and TypeScript.
 
-- 📄 **Test design** (scope, strategy, rationale, 25 test cases, defect log): [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md)
-- 🎥 **Live-coding walkthrough plan**: [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)
+- Test design (scope, strategy, rationale, 43 test cases, defect list): [docs/TEST_PLAN.md](docs/TEST_PLAN.md)
+- Plan for the live-coding video: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)
 
-## Results at a glance
+## What is covered
 
-| Suite | Tests | Result |
+Sauce Demo has no REST API and no database, so the "API" and "data" layers are tested where they
+really exist: the HTTP traffic and the browser storage.
+
+| Layer | Spec file | Tests |
 |---|---|---|
-| Authentication | 12 | ✅ pass |
-| Product catalog | 6 | ✅ pass |
-| Shopping cart | 4 | ✅ pass |
-| Checkout | 10 | ✅ 9 pass + 1 known defect (DEF-07) |
-| Defect detection | 6 | ✅ 6 known defects caught (DEF-01…06) |
-| **Total** | **38** | **38 / 38 as expected** |
+| UI: login and access control | `auth.spec.ts` | 12 |
+| UI: product catalog | `inventory.spec.ts` | 6 |
+| UI: cart | `cart.spec.ts` | 4 |
+| UI: checkout and totals | `checkout.spec.ts` | 10 |
+| UI: bugs of the special users | `defects.spec.ts` | 6 |
+| Data: cookie and localStorage cart | `storage.spec.ts` | 5 |
+| HTTP: status codes, content types, failing requests | `network.spec.ts` | 4 |
+| Security: session cookie | `security.spec.ts` | 2 |
+| Accessibility (axe, WCAG 2 A/AA) | `accessibility.spec.ts` | 4 |
+| Usability: keyboard and phone screen | `usability.spec.ts` | 3 |
+| **Total** | | **56** |
 
-Known-defect tests assert the *correct* behaviour and are marked `test.fail()`. They show as green
-while the bug exists and turn red when it gets fixed (see TEST_PLAN §3.3).
+Nine of these tests describe bugs that are still open. They check the correct behaviour and are
+marked `test.fail()`, so they show as passed while the bug exists and turn red when somebody fixes it
+(explained in section 3.3 of the test plan).
 
-## Quick start
+## How to run
 
 ```bash
 npm ci
 npx playwright install chromium
-npm test                 # full regression (38 tests)
-npm run test:smoke       # critical path only (@smoke)
-npm run test:headed      # watch the browser, one worker
-npm run test:ui          # Playwright UI mode
-npm run report           # open the HTML report
+npm test                  # everything
+npm run test:smoke        # critical path only
+npm run test:headed       # watch the browser, one worker
+npm run test:ui           # Playwright UI mode
+npm run report            # open the HTML report
+npm run test:all-browsers # Chromium, Firefox and WebKit (run `npx playwright install` first)
 ```
 
-Run against another environment, or on all three browser engines:
+Other environment:
 
 ```bash
 BASE_URL=https://staging.example.com npm test
-npm run test:all-browsers          # Chromium + Firefox + WebKit
 ```
 
-Settings are read from environment variables (see `.env.example`): `BASE_URL`, `ALL_BROWSERS`,
-`CHROME_PATH`, `VIDEO`.
+Settings come from environment variables, see `.env.example`.
 
-## Project structure
+## Folder layout
 
 ```
-├── docs/
-│   ├── TEST_PLAN.md              # test design document (the written test cases)
-│   └── VIDEO_SCRIPT.md           # plan for the recorded live-coding session
-├── src/
-│   ├── data/
-│   │   ├── users.ts              # accounts, exact error messages, customer data
-│   │   └── products.ts           # reference catalog = test oracle for prices
-│   ├── fixtures/test.ts          # custom fixtures: page objects + cookie-based login
-│   ├── pages/                    # Page Object Model
-│   │   ├── components/HeaderComponent.ts
-│   │   ├── BasePage.ts
-│   │   ├── LoginPage.ts
-│   │   ├── InventoryPage.ts
-│   │   ├── ProductDetailPage.ts
-│   │   ├── CartPage.ts
-│   │   └── CheckoutPages.ts      # info / overview / complete
-│   └── utils/price.ts            # integer-cents money math
-├── tests/
-│   ├── auth.spec.ts              # TC-AUTH-01…06
-│   ├── inventory.spec.ts         # TC-INV-01…03
-│   ├── cart.spec.ts              # TC-CART-01…04
-│   ├── checkout.spec.ts          # TC-CHK-01…06
-│   └── defects.spec.ts           # TC-DEF-01…06 (special users)
-├── .github/workflows/playwright.yml
-└── playwright.config.ts
+docs/                 test plan and video script
+src/data/             users, error messages, reference product prices
+src/fixtures/test.ts  custom fixtures (page objects, login by cookie)
+src/pages/            page objects, one per page, plus the header component
+src/utils/price.ts    money maths in cents
+tests/                the spec files listed above
+.github/workflows/    GitHub Actions pipeline
 ```
 
-## Key design decisions
+## Main design decisions
 
-- **Page Object Model + fixtures.** Tests read like the written test cases; selectors live in one
-  place.
-- **`data-test` selectors** through `testIdAttribute`. They are resilient to CSS and copy changes.
-- **Login by session injection.** Only `auth.spec.ts` uses the login form. Every other test sets
-  the `session-username` cookie directly, which makes them faster and keeps a login bug from failing
-  them.
-- **Independent oracle.** Expected totals are computed from `products.ts` in integer cents, never
-  read back from the UI.
-- **Data-driven tests** for negative login, form validation, sorting and cart combinations.
-- **Traceability.** Every test title starts with its test-case ID from `TEST_PLAN.md`.
-- **Debuggability.** Trace, screenshot and video are kept on failure, with an HTML report.
-- **CI-ready.** GitHub Actions runs a typecheck, then smoke, then full regression on push, on pull
-  requests and nightly, and uploads the report.
+- **Page Object Model and fixtures.** The tests read like the written test cases and selectors live
+  in one place.
+- **`data-test` selectors.** They do not break when styling or wording changes.
+- **Login by cookie.** Only the login tests use the real form. The rest set the session cookie
+  directly, so they are faster and a login bug cannot fail unrelated tests.
+- **Independent expected values.** Totals are calculated from the reference prices in cents. They
+  are never read back from the page.
+- **Data-driven tests** for invalid logins, form validation, sorting and cart combinations.
+- **Traceability.** Every test name starts with its ID from the test plan.
+- **Debugging.** Trace, screenshot and video are kept on failure, and there is an HTML report.
+- **CI.** GitHub Actions runs the type check, the smoke tests and the full run on every push, on pull
+  requests and every night.
