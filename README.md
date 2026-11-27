@@ -5,6 +5,7 @@ Playwright Test and TypeScript.
 
 - Test design (scope, strategy, rationale, 43 test cases, defect list): [docs/TEST_PLAN.md](docs/TEST_PLAN.md)
 - Plan for the live-coding video: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)
+- Results of a real run against the live site: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md)
 
 ## What is covered
 
