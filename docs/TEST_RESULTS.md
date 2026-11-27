@@ -63,4 +63,4 @@ I did not run the full cross-browser suite again from start to finish after that
 - `npm run typecheck` (TypeScript): no errors.
 - Accessibility scan (axe, WCAG 2 A and AA): no violations on the login, product, cart and checkout pages.
 - Live-coding tests (TC-AUTH-02 and TC-CHK-01), written on the `video-start` branch exactly as in
-  `docs/VIDEO_SCRIPT.md`: 6 of 6 passed.
+  the test plan: 6 of 6 passed.

@@ -4,7 +4,6 @@ Automated tests for the [Sauce Demo (Swag Labs)](https://www.saucedemo.com) web 
 Playwright Test and TypeScript.
 
 - Test design (scope, strategy, rationale, 43 test cases, defect list): [docs/TEST_PLAN.md](docs/TEST_PLAN.md)
-- Plan for the live-coding video: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)
 - Results of a real run against the live site: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md)
 
 ## What is covered
@@ -54,7 +53,7 @@ Settings come from environment variables, see `.env.example`.
 ## Folder layout
 
 ```
-docs/                 test plan and video script
+docs/                 test plan and test results
 src/data/             users, error messages, reference product prices
 src/fixtures/test.ts  custom fixtures (page objects, login by cookie)
 src/pages/            page objects, one per page, plus the header component
