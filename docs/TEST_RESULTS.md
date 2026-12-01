@@ -53,7 +53,7 @@ I ran the full suite on both extra browsers (`ALL_BROWSERS=true`, 112 test runs)
 
 - First run: 104 passed, 8 timed out at the 30 second limit. The pages were slow to load under
   parallel load. None of them were wrong results.
-- Fix: the Firefox and WebKit projects now have a 60 second timeout in `playwright.config.ts`.
+- Fix: the test timeout is now 60 seconds for all browsers, and local runs use 4 parallel workers instead of one per CPU core (both in `playwright.config.ts`). Running too many tests at once against the public site was the real cause.
 - Second run of only those 8 tests: all 8 passed.
 
 I did not run the full cross-browser suite again from start to finish after that change.
