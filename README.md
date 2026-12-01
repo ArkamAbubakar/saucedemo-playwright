@@ -74,5 +74,11 @@ tests/                the spec files listed above
 - **Data-driven tests** for invalid logins, form validation, sorting and cart combinations.
 - **Traceability.** Every test name starts with its ID from the test plan.
 - **Debugging.** Trace, screenshot and video are kept on failure, and there is an HTML report.
-- **CI.** GitHub Actions runs the type check, the smoke tests and the full run on every push, on pull
-  requests and every night.
+- **CI.** A GitHub Actions workflow runs the type check, the smoke tests and the full run. It is set to
+  run manually (Actions tab, Run workflow).
+
+## Branches
+
+- `main`: the finished project.
+- `video-start`: the starting point for the live-coding video. Two test cases, TC-AUTH-02 and
+  TC-CHK-01, are written live on this branch.
