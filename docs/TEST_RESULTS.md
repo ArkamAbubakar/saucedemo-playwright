@@ -3,8 +3,8 @@
 These are the results of running the suite against the live site, https://www.saucedemo.com, on
 my Windows 11 machine (Node 24.13, Playwright 1.65.1), on 25 November 2026.
 
-The GitHub Actions pipeline in this repo is set up, but GitHub would not start it because of a
-billing lock on my GitHub account, so this page is the evidence of a real run. You can reproduce it
+The GitHub Actions workflow in this repo is set up and can be started by hand, but GitHub does not
+start jobs on my account because of a billing lock, so this page is the evidence of a real run. You can reproduce it
 with `npm ci`, `npx playwright install chromium` and `npm test`.
 
 ## Chromium (the default run)

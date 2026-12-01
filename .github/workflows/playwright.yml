@@ -1,11 +1,9 @@
 name: Playwright Tests
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  schedule:
-    - cron: '0 2 * * *' # nightly full regression
+  # Manual run only: Actions tab, then Run workflow.
+  # Automatic runs are off so pushes do not create failed runs while the account has a billing lock.
+  # To run on every push again, add push, pull_request or schedule triggers here.
   workflow_dispatch:
 
 jobs:
