@@ -19,9 +19,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: isCI, // fail CI if someone leaves test.only behind
   retries: isCI ? 1 : 0, // one retry in CI only, so flakiness is visible locally
-  workers: isCI ? 2 : undefined,
-  timeout: 30_000,
-  expect: { timeout: 5_000 },
+  // The target is a shared public site, so keep parallelism modest to avoid timeouts.
+  workers: isCI ? 2 : 4,
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
 
   reporter: [['list'], ['html', { open: 'never' }]],
 
@@ -46,9 +47,8 @@ export default defineConfig({
     },
     ...(runAllBrowsers
       ? [
-          // Firefox and WebKit start slower, especially under parallel load, so they get a longer timeout.
-          { name: 'firefox', timeout: 60_000, use: { ...devices['Desktop Firefox'] } },
-          { name: 'webkit', timeout: 60_000, use: { ...devices['Desktop Safari'] } },
+          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+          { name: 'webkit', use: { ...devices['Desktop Safari'] } },
         ]
       : []),
   ],
