@@ -18,7 +18,22 @@ test.describe('Authentication', () => {
     await expect(inventoryPage.items).toHaveCount(6);
   });
 
-  // TC-AUTH-02 — implemented live in the video
+  // TC-AUTH-02
+  const invalidLogins = [
+    ['empty username', '', PASSWORD, LOGIN_ERRORS.usernameRequired],
+    ['empty password', USERS.standard, '', LOGIN_ERRORS.passwordRequired],
+    ['wrong password', USERS.standard, 'wrong', LOGIN_ERRORS.invalidCredentials],
+    ['unknown user', 'nobody', PASSWORD, LOGIN_ERRORS.invalidCredentials],
+    ['locked-out user', USERS.lockedOut, PASSWORD, LOGIN_ERRORS.lockedOut], 
+  ];
+
+  for (const [scenario, username, password, error] of invalidLogins) {
+    test(`TC-AUTH-02 login is rejected for ${scenario}`, async ({ loginPage }) => {
+      await loginPage.login(username, password);
+      await expect(loginPage.errorMessage).toHaveText(error);
+      await expect(loginPage.loginButton).toBeVisible();
+    });
+  }
 
   test('TC-AUTH-03 username is case-sensitive', async ({ loginPage }) => {
     await loginPage.login(USERS.standard.toUpperCase(), PASSWORD);
